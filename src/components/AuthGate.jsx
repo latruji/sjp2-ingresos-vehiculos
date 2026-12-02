@@ -137,12 +137,20 @@ function GoogleIcon() {
 
 function Crest() {
   return (
-    <svg width="72" height="72" viewBox="0 0 100 100" style={{ margin: '0 auto' }}>
-      <circle cx="50" cy="50" r="48" fill="none" stroke="var(--crimson)" strokeWidth="3" />
-      <path d="M32 26h36v34c0 14-9 24-18 30-9-6-18-16-18-30V26z" fill="var(--navy)" />
-      <rect x="47.5" y="26" width="5" height="60" fill="var(--gold)" />
-      <rect x="32" y="40" width="36" height="5" fill="var(--gold)" />
-      <text x="50" y="66" fontFamily="Space Grotesk, sans-serif" fontWeight="700" fontSize="18" fill="var(--gold)" textAnchor="middle">M</text>
-    </svg>
+    <img
+      src="/icons/logo.png"
+      alt="Instituto Juan Pablo II"
+      style={{
+        width: 92,
+        height: 92,
+        display: 'block',
+        margin: '0 auto',
+        borderRadius: '50%',
+        background: '#fff',
+        objectFit: 'contain',
+        padding: 3,
+        boxShadow: 'var(--shadow)',
+      }}
+    />
   )
 }
