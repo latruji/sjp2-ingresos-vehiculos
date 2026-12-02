@@ -38,7 +38,7 @@ function preloadLogo() {
       cachedLogoDataUrl = null
     }
   }
-  img.src = '/icons/logo.png'
+  img.src = '/icons/Logo.png'
 }
 
 preloadLogo()
