@@ -64,12 +64,19 @@ export default function App() {
 
 function MiniCrest() {
   return (
-    <svg width="30" height="30" viewBox="0 0 100 100">
-      <circle cx="50" cy="50" r="48" fill="none" stroke="var(--crimson)" strokeWidth="4" />
-      <path d="M32 26h36v34c0 14-9 24-18 30-9-6-18-16-18-30V26z" fill="#fff" />
-      <rect x="47.5" y="26" width="5" height="60" fill="var(--gold)" />
-      <rect x="32" y="40" width="36" height="5" fill="var(--gold)" />
-    </svg>
+    <img
+      src="/icons/logo.png"
+      alt="Instituto Juan Pablo II"
+      style={{
+        width: 38,
+        height: 38,
+        borderRadius: '50%',
+        background: '#fff',
+        objectFit: 'contain',
+        padding: 1,
+        flexShrink: 0,
+      }}
+    />
   )
 }
 
