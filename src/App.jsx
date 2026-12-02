@@ -65,7 +65,7 @@ export default function App() {
 function MiniCrest() {
   return (
     <img
-      src="/icons/logo.png"
+      src="/icons/Logo.png"
       alt="Instituto Juan Pablo II"
       style={{
         width: 38,
