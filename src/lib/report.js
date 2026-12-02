@@ -6,6 +6,43 @@ const NAVY = [30, 42, 102]
 const CRIMSON = [176, 32, 62]
 const GOLD = [239, 182, 39]
 
+let cachedLogoDataUrl = null
+
+function preloadLogo() {
+  if (typeof window === 'undefined' || cachedLogoDataUrl) return
+  const img = new Image()
+  img.crossOrigin = 'anonymous'
+  img.onload = () => {
+    try {
+      const size = 256
+      const canvas = document.createElement('canvas')
+      canvas.width = size
+      canvas.height = size
+      const ctx = canvas.getContext('2d')
+      ctx.beginPath()
+      ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2)
+      ctx.closePath()
+      ctx.fillStyle = '#ffffff'
+      ctx.fill()
+      ctx.clip()
+
+      const pad = 6
+      const maxDim = size - pad * 2
+      const scale = Math.min(maxDim / img.naturalWidth, maxDim / img.naturalHeight)
+      const w = img.naturalWidth * scale
+      const h = img.naturalHeight * scale
+      ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h)
+
+      cachedLogoDataUrl = canvas.toDataURL('image/png')
+    } catch {
+      cachedLogoDataUrl = null
+    }
+  }
+  img.src = '/icons/logo.png'
+}
+
+preloadLogo()
+
 function fmtFecha(iso) {
   const d = new Date(iso)
   return d.toLocaleDateString('es-AR')
@@ -22,13 +59,20 @@ function institHeader(doc, subtitle) {
   doc.rect(0, 26, 210, 1.6, 'F')
   doc.setFillColor(...CRIMSON)
   doc.rect(0, 27.6, 210, 1, 'F')
+
+  let textX = 14
+  if (cachedLogoDataUrl) {
+    doc.addImage(cachedLogoDataUrl, 'PNG', 12, 3, 20, 20)
+    textX = 36
+  }
+
   doc.setTextColor(255, 255, 255)
   doc.setFont('helvetica', 'bold')
   doc.setFontSize(14)
-  doc.text('Instituto San Juan Pablo II', 14, 12)
+  doc.text('Instituto San Juan Pablo II', textX, 12)
   doc.setFont('helvetica', 'normal')
   doc.setFontSize(10)
-  doc.text('Control de ingreso de vehículos', 14, 19)
+  doc.text('Control de ingreso de vehículos', textX, 19)
   doc.setFontSize(11)
   doc.setFont('helvetica', 'bold')
   doc.text(subtitle, 196, 15, { align: 'right' })
