@@ -55,8 +55,8 @@ export default function AuthGate({ children }) {
       <div style={screenCenter}>
         <div style={{ textAlign: 'center', maxWidth: 340, padding: 24 }}>
           <Crest />
-          <h1 style={{ fontSize: 22, margin: '18px 0 4px' }}>Instituto San Juan Pablo II</h1>
-          <p style={{ color: 'var(--ink-soft)', fontSize: 14, margin: '0 0 28px' }}>
+          <h1 style={{ fontSize: 22, margin: '18px 0 4px', color: '#fff' }}>Instituto San Juan Pablo II</h1>
+          <p style={{ color: 'rgba(255,255,255,0.82)', fontSize: 14, margin: '0 0 28px' }}>
             Control de ingreso de vehículos
           </p>
           <button onClick={login} style={googleBtn}>
@@ -138,7 +138,7 @@ function GoogleIcon() {
 function Crest() {
   return (
     <img
-      src="/icons/logo.png"
+      src="/icons/Logo.png"
       alt="Instituto Juan Pablo II"
       style={{
         width: 92,
